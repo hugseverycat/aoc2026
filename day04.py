@@ -10,13 +10,13 @@ def check_match(inst_length: int, barcode: str):
     # we will use mod for the instruction index since the instruction can repeat and will almost
     # always be shorter than the barcode
     for i, bar in enumerate(barcode):
-        # There are 3 situations where the instruction might match: either instruction and barcode
-        # match exactly, or either instruction or barcode is a ?
+        # Situations where the instruction might match: instruction and barcode match exactly, or
+        # either instruction or barcode is a ?
         if bar == instruction[i % len(instruction)]:
             # If the instruction and the barcode match exactly, so far so good
             continue
         if bar == '?':
-            # If the barcode is unknown, we don't care what the instruction is, so far so good
+            # If the barcode is unknown, we don't care what the instruction is, far so good
             continue
         if instruction[i % len(instruction)] == '?':
             # If the barcode is known but the instruction isn't, then place the known color
@@ -39,9 +39,8 @@ def calculate_instruction_length(barcode):
 
 
 length_counter = 0
-long_barcode = ''
+long_barcode = ''  # For part 2
 for this_barcode in barcodes:
-    test_instruction = '?'
     length_counter += calculate_instruction_length(this_barcode)
     long_barcode += this_barcode  # For part 2
 
