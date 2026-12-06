@@ -2,9 +2,9 @@ with open('input/04.txt') as f:
     barcodes = [line.rstrip() for line in f]
 
 
-def check_match(instruction: str, barcode: str):
-    # instruction will be a string of ?
-    instruction = list(instruction)  # turn into a list so we can manipulate it more easily
+def check_match(inst_length: int, barcode: str):
+    # make a list of '?' of length inst_length
+    instruction = ['?' for _ in range(inst_length)]
 
     # going to check the instruction against the barcode character by character
     # we will use mod for the instruction index since the instruction can repeat and will almost
@@ -31,11 +31,11 @@ def check_match(instruction: str, barcode: str):
 
 def calculate_instruction_length(barcode):
     # We will create longer and longer ? instructions until we find one that matches
-    this_instruction = '?'
+    instruction_length = 1
     while True:
-        if check_match(this_instruction, barcode):
-            return len(this_instruction)
-        this_instruction += '?'
+        if check_match(instruction_length, barcode):
+            return instruction_length
+        instruction_length += 1
 
 
 length_counter = 0
@@ -43,7 +43,7 @@ long_barcode = ''
 for this_barcode in barcodes:
     test_instruction = '?'
     length_counter += calculate_instruction_length(this_barcode)
-    long_barcode += this_barcode
+    long_barcode += this_barcode  # For part 2
 
 print(f"Part 1: {length_counter}")
 print(f"Part 2: {calculate_instruction_length(long_barcode)}")
