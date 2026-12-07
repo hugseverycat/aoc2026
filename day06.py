@@ -82,3 +82,56 @@ while current_row:
     y += 1
 print(f"Part 1: {light_map[(midpoint,midpoint)]}")
 
+
+def rotate_visited():
+    rotated = dict()
+    for l in visited:
+        lx, ly = visited[l]
+        rotated[l] = (ly * -1, lx)
+    return rotated
+
+def flip_visited():
+    flipped = dict()
+    for l in visited:
+        lx, ly = visited[l]
+        flipped[l] = (lx * -1, ly)
+    return flipped
+
+def compare_to_goal():
+    g1x, g1y = (47, 30)
+    g2x, g2y = (29, 59)
+    g3x, g3y = (56, 35)
+
+    c1x, c1y = visited['1']
+    c2x, c2y = visited['2']
+    c3x, c3y = visited['3']
+
+    if g1x - c1x == g2x - c2x == g3x - c3x and g1y - c1y == g2y - c2y == g3y - c3y:
+        return True
+    return False
+
+
+def find_adjusted_2026():
+    g1x, g1y = (47, 30)
+    c1x, c1y = visited['1']
+    dx = g1x - c1x
+    dy = g1y - c1y
+    x2026, y2026 = visited['2026']
+
+    return f"{x2026 + dx},{y2026 + dy}"
+
+for f in range(2):
+    visited = flip_visited()
+    for i in range(4):
+        visited = rotate_visited()
+        if compare_to_goal():
+            break
+
+if not compare_to_goal():
+    visited = flip_visited()
+    for i in range(4):
+        visited = rotate_visited()
+        if compare_to_goal():
+            break
+
+print(f"Part 2: {find_adjusted_2026()}")
